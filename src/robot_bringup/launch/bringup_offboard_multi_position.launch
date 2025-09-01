@@ -1,0 +1,21 @@
+<launch> 
+
+	  <include file="$(find robot_bringup)/launch/px4.launch" />
+	  
+	  <include file="$(find lslidar_x10_driver)/launch/lsn10.launch" />
+	  
+	  <include file="$(find ultrasonic_ranging)/launch/ultrasonic_ranging.launch" />
+
+	  <node pkg="tf" type="static_transform_publisher" name="tf_imu" args="0 0 0 0 0 0 base_link imu_link 10"/>
+	  
+	  <node pkg="tf" type="static_transform_publisher" name="tf_lidar" args="0 0 0 3.14 0 0 base_link laser 10"/>
+
+	  <include file="$(find robot_bringup)/launch/cartographer_ros/cartographer.launch" />
+
+	  <include file="$(find location_to_mavros)/launch/location_to_mavros.launch" />
+
+        <!--启动多点飞行节点 -->
+      <node name='offboard_multi_position' pkg="offboard_multi_position" type="offboard_multi_position" output="screen" />
+    
+</launch>
+

@@ -1,0 +1,14 @@
+<launch> 
+  
+  <include file="$(find robot_bringup)/launch/px4.launch" />
+  
+
+  <include file="$(find robot_indoor)/launch/ld06.launch" />
+  
+ 
+  <include file="$(find px4_control)/launch/collision_avoidance_vfh.launch" />
+ 
+
+
+</launch>
+
